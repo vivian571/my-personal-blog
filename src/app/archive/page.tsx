@@ -96,7 +96,7 @@ export default async function Archive() {
                                             </div>
                                         </div>
                                         
-                                        <Link href={item.url || `/posts/${item.slug}`} className="shrink-0 flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border)] group-hover:bg-[var(--gold-accent)] group-hover:border-[var(--gold-accent)] group-hover:text-black transition-all duration-500">
+                                        <Link href={item.url || `/posts/${item.slug}`} className="shrink-0 flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border)] group-hover:bg-[var(--gold-accent)] group-hover:border-[var(--gold-accent)] group-hover:text-[var(--gold-accent-fg)] transition-all duration-500">
                                             <BookOpen size={20} />
                                         </Link>
                                     </div>

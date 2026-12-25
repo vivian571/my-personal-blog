@@ -2,13 +2,25 @@ import Link from "next/link";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { ArrowLeft, MessageSquareText, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageSquareText, Sparkles, Clock } from "lucide-react";
 
-function getFragments() {
+export const dynamic = "force-dynamic";
+
+interface FragmentItem {
+    slug: string;
+    title: string;
+    dateLabel: string;
+    ts: number;
+    snippet: string;
+    source: string;
+    readMins: number;
+}
+
+function getFragments(): FragmentItem[] {
     const contentDir = path.join(process.cwd(), "content");
-    const fragments = [];
+    const fragments: FragmentItem[] = [];
 
-    function scan(dir) {
+    function scan(dir: string) {
         if (!fs.existsSync(dir)) return;
         const items = fs.readdirSync(dir);
         for (const item of items) {
@@ -17,48 +29,59 @@ function getFragments() {
             if (stats.isDirectory()) {
                 scan(fullPath);
             } else if (item.endsWith(".md")) {
-                // Simple heuristic: if it's in a WeChat personal folder or specific tech folders
-                const isMusing = fullPath.includes("ordinary_life") || fullPath.includes("文章");
-                if (isMusing) {
-                    const content = fs.readFileSync(fullPath, "utf8");
-                    const { data, content: text } = matter(content);
-                    const relativePath = path.relative(contentDir, fullPath);
-                    const slug = relativePath.replace(/\.md$/, "");
+                const rel = path.relative(contentDir, fullPath).replace(/\\/g, "/");
+                const isFragment =
+                    rel.startsWith("fragments/") ||
+                    rel.startsWith("wechat/ordinary_life/") ||
+                    rel.startsWith("wechat/original_mind/");
+                if (!isFragment) continue;
 
-                    fragments.push({
-                        slug,
-                        title: data.title || item.replace(/\.md$/, ""),
-                        date: data.date || "Seed",
-                        snippet: text.slice(0, 100).replace(/[#*`]/g, "") + "...",
-                        isAsset: true
-                    });
-                }
+                const raw = fs.readFileSync(fullPath, "utf8").replace(/^\uFEFF/, "");
+                const { data, content: text } = matter(raw);
+                const parsedDate = data.date ? new Date(data.date) : stats.mtime;
+                const ts = Number.isNaN(parsedDate.getTime()) ? stats.mtimeMs : parsedDate.getTime();
+                const plain = text.replace(/[#*`>\-\[\]!()]/g, " ").replace(/\s+/g, " ").trim();
+
+                fragments.push({
+                    slug: rel.replace(/\.md$/, ""),
+                    title: ((data.title as string) || item.replace(/\.md$/, "")).trim(),
+                    dateLabel: new Date(ts).toLocaleDateString("zh-CN"),
+                    ts,
+                    snippet: (data.digest as string) || plain.slice(0, 120) + (plain.length > 120 ? "..." : ""),
+                    source: rel.startsWith("fragments/") ? "协议与白皮书" : rel.includes("original_mind") ? "原心" : "平凡日子记",
+                    readMins: Math.max(1, Math.round(plain.length / 400)),
+                });
             }
         }
     }
 
     scan(contentDir);
-    return fragments.sort((a, b) => (b.date > a.date ? 1 : -1));
+    return fragments.sort((a, b) => b.ts - a.ts);
 }
 
 export default function FragmentsPage() {
     const fragments = getFragments();
 
     return (
-        <div className="space-y-12">
-            {/* Header */}
+        <div className="space-y-12 py-4 animate-fade-in">
             <header className="space-y-4 border-b border-[var(--border)] pb-8">
-                <Link href="/" className="inline-flex items-center text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-                    <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to Dashboard
+                <Link
+                    href="/"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--gold-accent)] transition-colors"
+                >
+                    <ArrowLeft size={14} /> 返回首页
                 </Link>
-                <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-lg transition-all duration-300">
-                        <MessageSquareText size={24} />
-                    </div>
-                    <div>
-                        <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">思想碎片</h1>
-                        <p className="text-[var(--text-secondary)] font-medium">Fragments — Personal Musings & Asset Seeds</p>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-2xl bg-[var(--gold-accent)]/15 border border-[var(--gold-accent)]/30 text-[var(--gold-accent)] flex items-center justify-center">
+                            <MessageSquareText size={24} />
+                        </div>
+                        <div>
+                            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[var(--text-primary)]">思想碎片</h1>
+                            <p className="text-sm text-[var(--text-secondary)] mt-0.5">
+                                Fragments — 协议草案、深度思考与灵感种子（共 {fragments.length} 篇）
+                            </p>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -68,33 +91,37 @@ export default function FragmentsPage() {
                     <Link
                         key={fragment.slug}
                         href={`/posts/${fragment.slug}`}
-                        className="artifact-card group p-6 flex flex-col items-start bg-[var(--card)] border border-[var(--border)] hover:border-amber-500/30 transition-all"
+                        className="group p-6 rounded-3xl flex flex-col justify-between bg-[var(--card)] border border-[var(--border)] hover:border-[var(--gold-accent)]/60 transition-all shadow-paper-sm gap-4"
                     >
-                        <div className="flex items-center justify-between w-full mb-4">
-                            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-amber-600">
-                                <Sparkles size={12} />
-                                <span>Seed Asset</span>
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between w-full">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--gold-accent)]/10 text-[var(--gold-accent)] text-[10px] font-black uppercase tracking-wider">
+                                    <Sparkles size={11} /> {fragment.source}
+                                </span>
+                                <span className="text-[11px] text-[var(--text-secondary)]/60 font-medium inline-flex items-center gap-2">
+                                    <span className="inline-flex items-center gap-1"><Clock size={11} /> {fragment.readMins}m</span>
+                                    <span>• {fragment.dateLabel}</span>
+                                </span>
                             </div>
-                            <span className="text-[10px] text-[var(--text-secondary)]/40 font-medium">{fragment.date}</span>
+
+                            <h2 className="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--gold-accent)] transition-colors leading-snug">
+                                {fragment.title}
+                            </h2>
+                            <p className="text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-3">
+                                {fragment.snippet}
+                            </p>
                         </div>
 
-                        <h2 className="text-lg font-bold text-[var(--text-primary)] mb-3 group-hover:text-amber-600 transition-colors">
-                            {fragment.title}
-                        </h2>
-                        <p className="text-sm text-[var(--text-secondary)]/80 leading-relaxed mb-4">
-                            {fragment.snippet}
-                        </p>
-
-                        <div className="text-[10px] font-bold text-amber-600 mt-auto flex items-center group-hover:underline underline-offset-4">
-                            Inspect Logic
-                            <ArrowLeft className="w-3 h-3 ml-1 rotate-180" />
+                        <div className="text-[11px] font-black text-[var(--gold-accent)] flex items-center gap-1 pt-2 border-t border-[var(--border)]/60">
+                            <span>阅读详情</span>
+                            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                         </div>
                     </Link>
                 ))}
 
                 {fragments.length === 0 && (
-                    <div className="col-span-full py-20 text-center text-[var(--text-secondary)]/40 border border-dashed border-[var(--border)] rounded-2xl">
-                        No reflective seeds found in current workshop.
+                    <div className="col-span-full py-20 text-center text-[var(--text-secondary)]/50 border border-dashed border-[var(--border)] rounded-3xl">
+                        当前暂未收录思想碎片。
                     </div>
                 )}
             </div>
