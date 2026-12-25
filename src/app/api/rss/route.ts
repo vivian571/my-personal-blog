@@ -29,7 +29,7 @@ export async function GET() {
         const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-    <title>意安序 - 数字博物馆</title>
+    <title>以安为心，以序为心 - 数字博物馆</title>
     <link>${baseUrl}</link>
     <description>存放思想碎片、深度教程与实用工具的数字领地。</description>
     <language>zh-cn</language>

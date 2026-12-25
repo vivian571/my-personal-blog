@@ -11,14 +11,15 @@
   --card: #ffffff;
   --card-foreground: #111111;
   --border: #e5e5e5;
-  --gold-accent: #2563eb; /* Blue accent from ship-faster, we keep it customizable */
+  --gold-accent: #2563eb;
+  --gold-accent-fg: #ffffff;
   --ink-900: #111111;
   --ink-600: #555555;
   --ink-400: #999999;
   --ink-200: #e5e5e5;
   --ink-100: #f5f5f5;
   --ink-50: #fafafa;
-  
+
   --radius: 0.75rem;
   --sidebar: #f5f5f5;
   --sidebar-border: #e5e5e5;
@@ -38,14 +39,15 @@
   --border: #2a2a2a;
   --sidebar: #121212;
   --sidebar-border: #2a2a2a;
-  --gold-accent: #D4AF37; /* Keep the gold for our 'Digital Museum' theme */
+  --gold-accent: #D4AF37;
+  --gold-accent-fg: #0a0a0a;
 }
 
 /* Base Styles */
 * {
-  transition: background-color 0.2s ease-out, 
-              color 0.2s ease-out, 
-              border-color 0.2s ease-out, 
+  transition: background-color 0.2s ease-out,
+              color 0.2s ease-out,
+              border-color 0.2s ease-out,
               box-shadow 0.2s ease-out;
 }
 
@@ -113,6 +115,143 @@ h1, h2, h3, h4 {
 
 .whitepaper-content pre {
   @apply bg-[var(--ink-900)] text-slate-300 p-6 rounded-xl overflow-x-auto my-8 text-sm border border-white/5 shadow-paper-lg;
+}
+
+/* Editorial Article Prose */
+.article-prose {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.article-prose > h1:first-child {
+  display: none;
+}
+
+.article-prose h1,
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.article-prose h2 {
+  font-size: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-prose h3 {
+  font-size: 1.2rem;
+}
+
+.article-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.article-prose strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.article-prose a {
+  color: var(--gold-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 1rem 0 1.4rem 1.4rem;
+  padding-left: 0.5rem;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.article-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  border-left: 3px solid var(--gold-accent);
+  background: var(--card);
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--text-primary);
+}
+
+.article-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  color: var(--text-primary);
+}
+
+.article-prose pre {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #0d0d0f;
+  color: #e4e4e7;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.article-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.article-prose img {
+  margin: 1.75rem auto;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  max-width: 100%;
+  height: auto;
+}
+
+.article-prose hr {
+  margin: 2.25rem 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+.article-prose th,
+.article-prose td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+.article-prose th {
+  background: var(--card);
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 /* Animations (Ship-Faster) */

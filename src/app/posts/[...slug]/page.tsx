@@ -1,19 +1,22 @@
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
-import { remark } from 'remark';
-import html from 'remark-html';
-import { Metadata } from 'next';
-import React from 'react';
-import { Share2, Bookmark, ArrowLeft } from "lucide-react";
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+import { remark } from "remark";
+import html from "remark-html";
+import { Metadata } from "next";
+import React from "react";
+import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { ContentRenderer } from "@/components/ContentRenderer";
 
-// 定义文章数据结构
 interface PostData {
   title: string;
   date: string;
+  author: string;
+  digest?: string;
+  readMins: number;
   contentHtml: string;
   slug: string;
   isPaid: boolean;
@@ -43,143 +46,159 @@ function getAllFiles(dirPath: string, arrayOfFiles: string[] = []): string[] {
 
 const contentDirectory = path.join(process.cwd(), "content");
 
-// 生成所有可能的文章路径
 export async function generateStaticParams() {
   if (!fs.existsSync(contentDirectory)) return [];
   const filePaths = getAllFiles(contentDirectory);
   return filePaths.map((filePath) => {
-    const relativePath = path.relative(contentDirectory, filePath).replace(/\\/g, '/');
-    const pathSlug = relativePath.replace(/\.md$/, '');
-    const fileContents = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+    const relativePath = path.relative(contentDirectory, filePath).replace(/\\/g, "/");
+    const pathSlug = relativePath.replace(/\.md$/, "");
+    const fileContents = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
     const { data } = matter(fileContents);
 
     return {
-      slug: (data.slug || pathSlug).split('/')
+      slug: (data.slug || pathSlug).split("/"),
     };
   });
 }
 
-// 根据 slug 获取文章数据
-async function getPostData(slugArray: string[]): Promise<PostData> {
-  const slug = decodeURIComponent(slugArray.join('/'));
+async function getPostData(slugArray: string[]): Promise<PostData | null> {
+  const slug = decodeURIComponent(slugArray.join("/"));
   const flatSlug = decodeURIComponent(slugArray[slugArray.length - 1]);
 
-  if (!fs.existsSync(contentDirectory)) throw new Error("Posts directory not found");
+  if (!fs.existsSync(contentDirectory)) return null;
   const filePaths = getAllFiles(contentDirectory);
-  const fullPath = filePaths.find(filePath => {
-    const relativePath = path.relative(contentDirectory, filePath).replace(/\\/g, '/');
-    const pathSlug = relativePath.replace(/\.md$/, '');
-    const fileName = path.basename(filePath, '.md');
-    
-    const fileContents = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+  const fullPath = filePaths.find((filePath) => {
+    const relativePath = path.relative(contentDirectory, filePath).replace(/\\/g, "/");
+    const pathSlug = relativePath.replace(/\.md$/, "");
+    const fileName = path.basename(filePath, ".md");
+
+    const fileContents = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
     const { data } = matter(fileContents);
-    
     const definedSlug = data.slug || pathSlug;
-    
-    // Smart Resolver:
-    // 1. Precise path match
-    // 2. Defined slug match
-    // 3. Filename match (flat slug)
-    // 4. Case-insensitive variations
+
     return (
-      definedSlug === slug || 
-      pathSlug === slug || 
-      fileName === slug || 
+      definedSlug === slug ||
+      pathSlug === slug ||
+      fileName === slug ||
       definedSlug.toLowerCase() === slug.toLowerCase() ||
       pathSlug.toLowerCase() === slug.toLowerCase() ||
       fileName.toLowerCase() === flatSlug.toLowerCase()
     );
   });
 
-  if (!fullPath) {
-    throw new Error(`Post with slug "${slug}" not found`);
-  }
+  if (!fullPath) return null;
 
-  // const fullPath = fullPath;
-  const fileContents = fs.readFileSync(fullPath, 'utf8').replace(/^\uFEFF/, '');
+  const stat = fs.statSync(fullPath);
+  const fileContents = fs.readFileSync(fullPath, "utf8").replace(/^\uFEFF/, "");
   const matterResult = matter(fileContents);
 
-  const processedContent = await remark()
-    .use(html)
-    .process(matterResult.content);
+  const processedContent = await remark().use(html).process(matterResult.content);
   const contentHtml = processedContent.toString();
+
+  const plain = matterResult.content.replace(/[#*`>\-\[\]!()]/g, " ").replace(/\s+/g, " ").trim();
+  const readMins = Math.max(1, Math.round(plain.length / 400));
+  const rawDate = matterResult.data.date ? new Date(matterResult.data.date) : stat.mtime;
+  const safeDate = Number.isNaN(rawDate.getTime()) ? stat.mtime.toISOString() : rawDate.toISOString();
 
   return {
     slug,
     contentHtml,
-    title: matterResult.data.title || matterResult.data.name || 'Untitled Post',
-    date: matterResult.data.date ? matterResult.data.date.toString() : new Date().toISOString(),
-    isPaid: matterResult.data.isPaid === true || matterResult.data.isPaid === 'true',
+    title: (matterResult.data.title as string) || (matterResult.data.name as string) || path.basename(fullPath, ".md"),
+    date: safeDate,
+    author: (matterResult.data.author as string) || "以安为心，以序为心",
+    digest: matterResult.data.digest as string | undefined,
+    readMins,
+    isPaid: matterResult.data.isPaid === true || matterResult.data.isPaid === "true",
     price: parseInt(matterResult.data.price || "0", 10),
   };
 }
 
-// 生成页面元数据
 export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await props.params;
   const postData = await getPostData(slug);
+  if (!postData) return { title: "文章未找到" };
   return {
-    title: postData.title,
+    title: `${postData.title} | 以安为心，以序为心`,
+    description: postData.digest,
   };
 }
 
-// 页面组件
 export default async function PostPage(props: { params: Promise<Params> }) {
   const { slug } = await props.params;
   const postData = await getPostData(slug);
+  if (!postData) notFound();
+
+  const backHref = slug[0] === "wechat" && slug[1] ? `/wechat/${slug[1]}` : "/";
+  const backLabel = slug[0] === "wechat" ? "返回专栏列表" : "返回首页";
 
   return (
-    <div className="max-w-4xl mx-auto py-12">
+    <div className="max-w-3xl mx-auto py-6">
       <ReadingProgress />
-      <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-slate-900 mb-8 transition-colors">
-        <ArrowLeft size={16} /> 返回首页
+      <Link
+        href={backHref}
+        className="inline-flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--gold-accent)] mb-8 transition-colors"
+      >
+        <ArrowLeft size={15} /> {backLabel}
       </Link>
 
       <main>
-        <article className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-p:text-slate-600 prose-a:text-blue-600">
-          <header className="mb-12 space-y-4">
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">{postData.title}</h1>
-            <div className="flex items-center gap-4 text-sm text-slate-400 font-medium">
-              <span>{new Date(postData.date).toLocaleDateString('zh-CN', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}</span>
+        <article>
+          <header className="mb-10 pb-8 border-b border-[var(--border)] space-y-5">
+            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[var(--text-primary)] leading-tight">
+              {postData.title}
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]/80 font-medium">
+              <span className="inline-flex items-center gap-1.5 text-[var(--gold-accent)] font-bold">
+                <User size={13} /> {postData.author}
+              </span>
               <span>•</span>
-              <div className="flex items-center gap-3">
-                <button className="flex items-center gap-1.5 hover:text-slate-900 transition-colors">
-                  <Share2 size={14} /> 分享
-                </button>
-                <button className="flex items-center gap-1.5 hover:text-slate-900 transition-colors">
-                  <Bookmark size={14} /> 收藏
-                </button>
-              </div>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar size={13} />
+                {new Date(postData.date).toLocaleDateString("zh-CN", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock size={13} /> 约 {postData.readMins} 分钟阅读
+              </span>
             </div>
+
+            {postData.digest && (
+              <div className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--gold-accent)] text-sm text-[var(--text-secondary)] leading-relaxed">
+                {postData.digest}
+              </div>
+            )}
           </header>
 
-          <ContentRenderer 
-             contentHtml={postData.contentHtml} 
-             isPaid={postData.isPaid} 
-             price={postData.price} 
-             articleId={postData.slug} 
-             title={postData.title} 
-          />
+          <div className="article-prose">
+            <ContentRenderer
+              contentHtml={postData.contentHtml}
+              isPaid={postData.isPaid}
+              price={postData.price}
+              articleId={postData.slug}
+              title={postData.title}
+            />
+          </div>
         </article>
       </main>
 
-      <footer className="mt-24 pt-12 border-t border-slate-100 flex justify-between items-center">
-        <div className="flex items-center gap-4">
-          <button className="px-6 py-2 bg-slate-900 text-white rounded-full text-sm font-bold hover:bg-slate-800 transition-colors">
-            关注作者
-          </button>
-          <button className="px-6 py-2 border border-slate-200 rounded-full text-sm font-bold hover:bg-slate-50 transition-colors">
-            赞赏支持
-          </button>
-        </div>
-        <div className="flex items-center gap-2 text-slate-400">
-          <button className="p-2 hover:bg-slate-50 rounded-full transition-colors"><Share2 size={20} /></button>
-          <button className="p-2 hover:bg-slate-50 rounded-full transition-colors"><Bookmark size={20} /></button>
-        </div>
+      <footer className="mt-20 pt-10 border-t border-[var(--border)] flex flex-wrap justify-between items-center gap-4">
+        <Link
+          href={backHref}
+          className="px-5 py-2.5 bg-[var(--card)] border border-[var(--border)] rounded-2xl text-xs font-bold text-[var(--text-primary)] hover:border-[var(--gold-accent)] hover:text-[var(--gold-accent)] transition-colors"
+        >
+          ← {backLabel}
+        </Link>
+        <Link
+          href="/guestbook"
+          className="px-5 py-2.5 bg-[var(--gold-accent)] text-[var(--gold-accent-fg)] rounded-2xl text-xs font-black hover:opacity-90 transition-opacity"
+        >
+          去留言板交流
+        </Link>
       </footer>
     </div>
   );
