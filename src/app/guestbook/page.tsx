@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, MessageSquarePlus, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "留言板 | 以安为心，以序为心",
+  title: "留言板 | 以安为心，以序为行",
   description: "欢迎留下你的足迹。",
 };
 

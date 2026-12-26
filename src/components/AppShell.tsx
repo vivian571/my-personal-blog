@@ -131,14 +131,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
 
     return (
-        <div className="flex min-h-screen">
+        <div className="flex min-h-screen relative">
+            {/* Full-site Soft Aurora Atmosphere */}
+            <div className="aurora-backdrop" aria-hidden="true" />
             {/* Desktop Sidebar */}
-            <aside className="w-68 lg:w-72 border-r border-[var(--sidebar-border)] bg-[var(--sidebar)] hidden lg:flex flex-col sticky top-0 h-screen overflow-y-auto transition-all duration-500 z-40">
+            <aside className="w-68 lg:w-72 border-r border-[var(--sidebar-border)] bg-[var(--sidebar)] backdrop-blur-2xl hidden lg:flex flex-col sticky top-0 h-screen overflow-y-auto transition-all duration-500 z-40">
                 <div className="p-8 pb-5 flex flex-col gap-6">
                     <div className="flex items-center justify-between">
                         <Link href="/" className="group flex flex-col">
-                            <span className="font-black text-xl leading-snug tracking-tight text-[var(--text-primary)] group-hover:text-[var(--gold-accent)] transition-colors">
-                                以安为心，<br />以序为心
+                            <span className="font-black text-xl leading-snug tracking-tight aurora-text transition-opacity group-hover:opacity-85">
+                                以安为心，<br />以序为行
                             </span>
                             <span className="text-[9px] font-black uppercase tracking-[0.3em] text-[var(--text-secondary)]/40 mt-1">
                                 Protocol 1001
@@ -164,7 +166,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <aside className="relative w-72 max-w-[85vw] bg-[var(--sidebar)] border-r border-[var(--sidebar-border)] flex flex-col h-full overflow-y-auto z-10 shadow-2xl">
                         <div className="p-6 flex items-center justify-between border-b border-[var(--sidebar-border)]">
                             <Link href="/" className="font-black text-base tracking-tight text-[var(--text-primary)] truncate">
-                                以安为心，以序为心
+                                以安为心，以序为行
                             </Link>
                             <button
                                 type="button"
@@ -182,11 +184,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
 
             {/* Main Content */}
-            <main className="flex-1 min-w-0 overflow-auto bg-[var(--background)]">
-                <header className="lg:hidden p-5 border-b border-[var(--sidebar-border)] flex flex-col gap-4 bg-[var(--sidebar)] sticky top-0 z-30">
+            <main className="flex-1 min-w-0 overflow-auto bg-transparent">
+                <header className="lg:hidden p-5 border-b border-[var(--sidebar-border)] flex flex-col gap-4 bg-[var(--sidebar)] backdrop-blur-2xl sticky top-0 z-30">
                     <div className="flex justify-between items-center">
                         <Link href="/" className="font-black text-base tracking-tight text-[var(--text-primary)] truncate">
-                            以安为心，以序为心
+                            以安为心，以序为行
                         </Link>
                         <div className="flex items-center gap-3">
                             <ThemeToggle />
@@ -207,13 +209,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {children}
                 </div>
 
-                <footer className="border-t border-[var(--sidebar-border)] bg-[var(--sidebar)]/30">
+                <footer className="border-t border-[var(--sidebar-border)] bg-[var(--sidebar)] backdrop-blur-xl">
                     <div className="max-w-6xl mx-auto py-10 px-5 md:px-12">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div className="space-y-3">
                                 <h3 className="text-sm font-black text-[var(--text-primary)] uppercase tracking-widest">Protocol</h3>
                                 <p className="text-xs text-[var(--text-secondary)]/70 leading-relaxed max-w-xs">
-                                    以安为心，以序为心数字资产协议 V1.0。存放思想碎片、深度技术教程与实用工具的数字领地。
+                                    以安为心，以序为行数字资产协议 V1.0。存放思想碎片、深度技术教程与实用工具的数字领地。
                                 </p>
                             </div>
                             <div className="flex gap-12">

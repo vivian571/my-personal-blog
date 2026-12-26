@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Rocket, Sparkles, CheckCircle2, ArrowRight, ShieldCheck, Zap, LineChart } from "lucide-react";
 
 export const metadata = {
-    title: "Venture 商业化情报站 | 以安为心，以序为心",
+    title: "Venture 商业化情报站 | 以安为心，以序为行",
     description: "将 AI 组织成持续创造价值的系统：主权协议、自动化二创与情报订阅。",
 };
 

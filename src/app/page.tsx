@@ -111,7 +111,7 @@ function getBlogSnapshot() {
             dateLabel: `${mm}/${dd}`,
             ts,
             category,
-            author: (data.author as string) || "以安为心，以序为心",
+            author: (data.author as string) || "以安为心，以序为行",
             digest,
             cover,
             readMins,
@@ -149,7 +149,7 @@ export default function Home() {
 
             {/* Asymmetric Editorial Hero Bento */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2">
-                <div className="lg:col-span-7 flex flex-col justify-between p-8 md:p-10 rounded-[2rem] border border-[var(--border)] bg-[var(--card)]/70 backdrop-blur-md relative overflow-hidden">
+                <div className="lg:col-span-7 flex flex-col justify-between p-8 md:p-10 rounded-[2rem] border border-[var(--border)] aurora-hero relative overflow-hidden">
                     <div className="absolute -top-24 -right-24 w-64 h-64 bg-[var(--gold-accent)]/10 rounded-full blur-3xl pointer-events-none" />
                     <div className="space-y-6 relative z-10">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--gold-accent)]/10 border border-[var(--gold-accent)]/20 text-[var(--gold-accent)] text-[10px] font-black uppercase tracking-[0.2em]">
@@ -158,7 +158,7 @@ export default function Home() {
                         </div>
                         <h1 className="text-4xl md:text-6xl font-black tracking-tight text-[var(--text-primary)] leading-[1.08]">
                             打造你的
-                            <span className="text-[var(--gold-accent)] italic font-serif mx-2">数字资产</span>
+                            <span className="aurora-text italic font-serif mx-2">数字资产</span>
                             帝国
                         </h1>
                         <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
@@ -207,7 +207,7 @@ export default function Home() {
                 {spotlight && (
                     <Link
                         href={`/posts/${spotlight.slug}`}
-                        className="lg:col-span-5 group rounded-[2rem] border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col justify-between hover:border-[var(--gold-accent)]/60 transition-all shadow-lg"
+                        className="lg:col-span-5 group rounded-[2rem] glass-card overflow-hidden flex flex-col justify-between hover:border-[var(--gold-accent)]/60 transition-all"
                     >
                         <div className="relative h-48 md:h-56 overflow-hidden bg-[var(--background)]">
                             {spotlight.cover ? (
@@ -294,7 +294,7 @@ export default function Home() {
                             <Link
                                 key={post.slug}
                                 href={`/posts/${post.slug}`}
-                                className="group rounded-3xl border border-[var(--border)] bg-[var(--card)] overflow-hidden hover:border-[var(--gold-accent)]/60 transition-all flex flex-col justify-between shadow-paper-sm"
+                                className="group rounded-3xl glass-card overflow-hidden hover:border-[var(--gold-accent)]/60 transition-all flex flex-col justify-between"
                             >
                                 <div className="relative h-32 overflow-hidden bg-[var(--background)]">
                                     {post.cover ? (
@@ -335,7 +335,7 @@ export default function Home() {
                 <div className="lg:col-span-5 space-y-10">
                     <div>
                         <SectionHeader title="最近流水" moreHref="/archive" />
-                        <div className="divide-y divide-[var(--border)] rounded-3xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+                        <div className="divide-y divide-[var(--border)] rounded-3xl glass-card overflow-hidden">
                             {recentPosts.map((post) => (
                                 <Link
                                     key={post.slug}
@@ -421,7 +421,7 @@ function PortalCard({
     return (
         <Link
             href={href}
-            className="group p-5 md:p-6 rounded-3xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--gold-accent)]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-4 shadow-paper-sm"
+            className="group p-5 md:p-6 rounded-3xl glass-card hover:border-[var(--gold-accent)]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-4"
         >
             <div className="flex items-center justify-between">
                 <div className="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] group-hover:text-[var(--gold-accent)] group-hover:border-[var(--gold-accent)]/40 transition-colors">
@@ -452,7 +452,7 @@ function WeChatCard({
     return (
         <Link
             href={href}
-            className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-between group hover:border-[var(--gold-accent)] transition-colors"
+            className="p-4 rounded-2xl glass-card flex items-center justify-between group hover:border-[var(--gold-accent)]/60 transition-colors"
         >
             <div className="flex items-center gap-3.5">
                 <div className="w-9 h-9 rounded-xl bg-[var(--background)] flex items-center justify-center group-hover:bg-[var(--gold-accent)] group-hover:text-[var(--gold-accent-fg)] transition-colors text-[var(--text-secondary)]">

@@ -105,7 +105,7 @@ async function getPostData(slugArray: string[]): Promise<PostData | null> {
     contentHtml,
     title: (matterResult.data.title as string) || (matterResult.data.name as string) || path.basename(fullPath, ".md"),
     date: safeDate,
-    author: (matterResult.data.author as string) || "以安为心，以序为心",
+    author: (matterResult.data.author as string) || "以安为心，以序为行",
     digest: matterResult.data.digest as string | undefined,
     readMins,
     isPaid: matterResult.data.isPaid === true || matterResult.data.isPaid === "true",
@@ -118,7 +118,7 @@ export async function generateMetadata(props: { params: Promise<Params> }): Prom
   const postData = await getPostData(slug);
   if (!postData) return { title: "文章未找到" };
   return {
-    title: `${postData.title} | 以安为心，以序为心`,
+    title: `${postData.title} | 以安为心，以序为行`,
     description: postData.digest,
   };
 }

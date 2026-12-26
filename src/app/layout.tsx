@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "以安为心，以序为心",
+    title: "以安为心，以序为行",
     description: "存放思想碎片、深度教程与实用工具的数字领地。",
     alternates: {
         types: {
-            "application/rss+xml": [{ url: "/api/rss", title: "以安为心，以序为心 RSS Feed" }],
+            "application/rss+xml": [{ url: "/api/rss", title: "以安为心，以序为行 RSS Feed" }],
         },
     },
 };
