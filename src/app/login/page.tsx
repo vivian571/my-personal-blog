@@ -48,7 +48,7 @@ export default function LoginPage() {
     if (!isPending && session?.user) {
         return (
             <div className="max-w-md mx-auto py-12 animate-fade-in">
-                <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl space-y-6 text-center">
+                <div className="p-8 rounded-3xl glass-card shadow-2xl space-y-6 text-center">
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--gold-accent)]/15 text-[var(--gold-accent)] mx-auto">
                         <CheckCircle2 size={32} />
                     </div>
@@ -91,7 +91,7 @@ export default function LoginPage() {
                 </p>
             </div>
 
-            <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl relative overflow-hidden">
+            <div className="p-8 rounded-3xl glass-card shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[var(--gold-accent)] to-transparent opacity-70" />
 
                 {errorMsg && (

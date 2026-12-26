@@ -40,7 +40,7 @@ export default async function TagPage(props: { params: Promise<Params> }) {
                     <Link
                         key={post.slug}
                         href={`/posts/${post.slug}`}
-                        className="group relative p-8 bg-[var(--card)] border border-[var(--border)] rounded-[2rem] hover:border-[var(--gold-accent)]/30 hover:shadow-paper-floating transition-all duration-500 overflow-hidden"
+                        className="group relative p-8 glass-card rounded-[2rem] hover:border-[var(--gold-accent)]/30 hover:shadow-paper-floating transition-all duration-500 overflow-hidden"
                     >
                         <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-10 transition-opacity">
                             <Tag size={120} />

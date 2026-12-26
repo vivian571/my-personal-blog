@@ -61,7 +61,7 @@ export default function WeChatMatrixPage() {
                 {channels.map((ch) => (
                     <div
                         key={ch.id}
-                        className="group p-7 rounded-3xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--gold-accent)]/50 transition-all shadow-paper-sm flex flex-col justify-between gap-6"
+                        className="group p-7 rounded-3xl glass-card hover:border-[var(--gold-accent)]/50 transition-all shadow-paper-sm flex flex-col justify-between gap-6"
                     >
                         <div className="space-y-4">
                             <div className="flex items-center justify-between">

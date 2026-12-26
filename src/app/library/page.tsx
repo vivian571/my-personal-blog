@@ -79,7 +79,7 @@ export default function LibraryPage() {
                     <Link
                         key={book.slug}
                         href={`/library/${book.slug}`}
-                        className="group p-6 rounded-3xl flex flex-col justify-between bg-[var(--card)] border border-[var(--border)] hover:border-[var(--gold-accent)]/60 transition-all shadow-paper-sm gap-6"
+                        className="group p-6 rounded-3xl flex flex-col justify-between glass-card hover:border-[var(--gold-accent)]/60 transition-all shadow-paper-sm gap-6"
                     >
                         <div className="space-y-4">
                             <div className="flex items-center justify-between">

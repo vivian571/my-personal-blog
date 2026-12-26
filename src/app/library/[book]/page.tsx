@@ -102,7 +102,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
                                         <Link
                                             key={cidx}
                                             href={`/library/${book}/${child.slug}`}
-                                            className="p-4 bg-[var(--card)] border border-[var(--border)] rounded-xl flex items-center justify-between hover:border-[var(--gold-accent)]/30 group transition-all"
+                                            className="p-4 glass-card rounded-xl flex items-center justify-between hover:border-[var(--gold-accent)]/30 group transition-all"
                                         >
                                             <span className="text-[var(--text-primary)] font-medium group-hover:text-[var(--gold-accent)] transition-colors">
                                                 {child.name}
@@ -115,7 +115,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
                         ) : (
                             <Link
                                 href={`/library/${book}/${item.slug}`}
-                                className="p-4 bg-[var(--card)] border border-[var(--border)] rounded-xl flex items-center justify-between hover:border-[var(--gold-accent)]/30 group transition-all"
+                                className="p-4 glass-card rounded-xl flex items-center justify-between hover:border-[var(--gold-accent)]/30 group transition-all"
                             >
                                 <span className="text-[var(--text-primary)] font-medium group-hover:text-[var(--gold-accent)] transition-colors">
                                     {item.name}

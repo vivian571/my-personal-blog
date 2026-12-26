@@ -362,3 +362,19 @@ h1, h2, h3, h4 {
 .animate-slide-up {
   animation: slideUp 0.4s ease-out forwards;
 }
+
+/* Highlight.js Aurora Code Theme */
+.hljs { color: #e4e9ff; }
+.hljs-comment, .hljs-quote { color: #7e8db3; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-subst { color: #c792ea; font-weight: 600; }
+.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-tag .hljs-attr { color: #ffcb8b; }
+.hljs-string, .hljs-doctag { color: #a5e8c4; }
+.hljs-title, .hljs-section, .hljs-selector-id { color: #8fb8ff; font-weight: 700; }
+.hljs-type, .hljs-class .hljs-title { color: #ff9ec2; }
+.hljs-tag, .hljs-name, .hljs-attribute { color: #7cc4ff; }
+.hljs-regexp, .hljs-link { color: #89ddff; }
+.hljs-symbol, .hljs-bullet { color: #f497b6; }
+.hljs-built_in, .hljs-builtin-name { color: #82aaff; }
+.hljs-meta { color: #9eaecf; }
+.hljs-addition { color: #a5e8c4; background-color: rgba(165, 232, 196, 0.12); }
+.hljs-deletion { color: #ff9ec2; background-color: rgba(255, 158, 194, 0.12); }

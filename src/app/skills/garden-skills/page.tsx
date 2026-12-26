@@ -220,7 +220,7 @@ export default function GardenSkillsShowcase() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* 左侧：技能基本卡片与高亮亮点 */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm space-y-6">
+          <div className="glass-card rounded-2xl p-6 shadow-sm space-y-6">
             <div>
               <span className="px-3 py-1 text-xs font-mono font-bold bg-[var(--gold-accent)]/10 text-[var(--gold-accent)] rounded-full uppercase">
                 {currentSkill.category}
@@ -321,7 +321,7 @@ export default function GardenSkillsShowcase() {
         </div>
 
         {/* 右侧：高度动态化的互动 Playground 面板 */}
-        <div className="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 shadow-sm flex flex-col min-h-[500px]">
+        <div className="lg:col-span-7 glass-card rounded-3xl p-6 shadow-sm flex flex-col min-h-[500px]">
           <div className="flex items-center gap-2 mb-6 border-b border-[var(--border)] pb-4">
             <Cpu className="w-5 h-5 text-[var(--gold-accent)]" />
             <h3 className="text-lg font-bold text-[var(--text-primary)]">智能沙盒互动测试区</h3>
@@ -427,7 +427,7 @@ export default function GardenSkillsShowcase() {
               </div>
 
               {/* 口播稿配音与 TTS 合成测试 */}
-              <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+              <div className="glass-card rounded-xl p-4 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-[var(--text-secondary)]">口播稿段落 (Narration Script Beat):</span>
                   <button
@@ -674,7 +674,7 @@ export default function GardenSkillsShowcase() {
                 {/* 动态 Prompt 模板 */}
                 <div className="space-y-2">
                   <span className="text-xs font-mono text-[var(--text-secondary)]">动态组合 Prompt 结果:</span>
-                  <div className="p-3 bg-[var(--card)] border border-[var(--border)] rounded-lg text-xs font-mono text-[var(--text-primary)] leading-relaxed select-all">
+                  <div className="p-3 glass-card rounded-lg text-xs font-mono text-[var(--text-primary)] leading-relaxed select-all">
                     {imageCategory === "ui-mockup" &&
                       `"A premium mockup of a smartphone interface, 16:9 aspect ratio, showing a gorgeous glassmorphism financial dashboard, oklch primary color, clean aesthetic layout, mid-century color accents, high-contrast flat background, minimal design --style vivid"`}
                     {imageCategory === "infographic" &&
@@ -738,7 +738,7 @@ export default function GardenSkillsShowcase() {
                       value={kbQuery}
                       onChange={(e) => setKbQuery(e.target.value)}
                       placeholder="输入需要检索的知识，模拟 5 轮高精度搜索..."
-                      className="w-full bg-[var(--card)] border border-[var(--border)] rounded-xl py-2 pl-9 pr-4 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--gold-accent)]"
+                      className="w-full glass-card rounded-xl py-2 pl-9 pr-4 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--gold-accent)]"
                     />
                   </div>
                   <button

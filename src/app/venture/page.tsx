@@ -31,7 +31,7 @@ export default function VenturePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {/* Layer 1 */}
-                    <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--card)] space-y-4 relative overflow-hidden group hover:border-[var(--gold-accent)] transition-all">
+                    <div className="p-8 rounded-3xl glass-card space-y-4 relative overflow-hidden group hover:border-[var(--gold-accent)] transition-all">
                         <div className="p-3 bg-[var(--gold-accent)]/10 text-[var(--gold-accent)] rounded-2xl w-fit">
                             <Sparkles size={24} />
                         </div>
@@ -47,7 +47,7 @@ export default function VenturePage() {
                     </div>
 
                     {/* Layer 2 */}
-                    <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--card)] space-y-4 relative overflow-hidden group hover:border-[var(--gold-accent)] transition-all">
+                    <div className="p-8 rounded-3xl glass-card space-y-4 relative overflow-hidden group hover:border-[var(--gold-accent)] transition-all">
                         <div className="p-3 bg-[var(--gold-accent)]/10 text-[var(--gold-accent)] rounded-2xl w-fit">
                             <Zap size={24} />
                         </div>
@@ -63,7 +63,7 @@ export default function VenturePage() {
                     </div>
 
                     {/* Layer 3 */}
-                    <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--card)] space-y-4 relative overflow-hidden group hover:border-[var(--gold-accent)] transition-all">
+                    <div className="p-8 rounded-3xl glass-card space-y-4 relative overflow-hidden group hover:border-[var(--gold-accent)] transition-all">
                         <div className="p-3 bg-[var(--gold-accent)]/10 text-[var(--gold-accent)] rounded-2xl w-fit">
                             <LineChart size={24} />
                         </div>
@@ -81,7 +81,7 @@ export default function VenturePage() {
             </section>
 
             {/* Protocol Showcase / Action */}
-            <section className="bg-[var(--card)] border border-[var(--border)] rounded-[2.5rem] p-10 space-y-6 relative overflow-hidden shadow-2xl">
+            <section className="glass-card rounded-[2.5rem] p-10 space-y-6 relative overflow-hidden shadow-2xl">
                 <div className="space-y-2">
                     <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--gold-accent)]">Live Protocol Status</span>
                     <h3 className="text-2xl font-bold text-[var(--text-primary)]">寻求商业合作 / 深度咨询？</h3>

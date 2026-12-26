@@ -62,7 +62,7 @@ export default async function Archive() {
 
                         <div className="grid grid-cols-1 gap-6">
                             {galleryGroups[room].map(item => (
-                                <div key={item.slug} className="group relative p-6 bg-[var(--card)] border border-[var(--border)] hover:border-[var(--gold-accent)]/20 transition-all duration-300 rounded-xl overflow-hidden">
+                                <div key={item.slug} className="group relative p-6 glass-card hover:border-[var(--gold-accent)]/20 transition-all duration-300 rounded-xl overflow-hidden">
                                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                                         <div className="space-y-3 flex-grow">
                                             <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)] font-medium">

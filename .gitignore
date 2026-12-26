@@ -43,3 +43,6 @@ next-env.d.ts
 # local auth sqlite
 data/*.db
 *.db
+
+# crawlee local storage
+storage/

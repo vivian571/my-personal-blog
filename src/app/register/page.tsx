@@ -64,7 +64,7 @@ export default function RegisterPage() {
                 </p>
             </div>
 
-            <div className="p-8 rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl relative overflow-hidden">
+            <div className="p-8 rounded-3xl glass-card shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[var(--gold-accent)] to-transparent opacity-70" />
 
                 {errorMsg && (

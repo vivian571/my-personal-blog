@@ -102,7 +102,7 @@ export default async function WeChatChannelPage({
                     <Link
                         key={art.slug}
                         href={`/posts/${art.slug}`}
-                        className="group p-6 md:p-7 rounded-3xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--gold-accent)]/60 transition-all shadow-paper-sm flex flex-col md:flex-row md:items-center justify-between gap-6"
+                        className="group p-6 md:p-7 rounded-3xl glass-card hover:border-[var(--gold-accent)]/60 transition-all shadow-paper-sm flex flex-col md:flex-row md:items-center justify-between gap-6"
                     >
                         <div className="space-y-3 flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]/70 font-medium">

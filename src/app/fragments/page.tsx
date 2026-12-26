@@ -91,7 +91,7 @@ export default function FragmentsPage() {
                     <Link
                         key={fragment.slug}
                         href={`/posts/${fragment.slug}`}
-                        className="group p-6 rounded-3xl flex flex-col justify-between bg-[var(--card)] border border-[var(--border)] hover:border-[var(--gold-accent)]/60 transition-all shadow-paper-sm gap-4"
+                        className="group p-6 rounded-3xl flex flex-col justify-between glass-card hover:border-[var(--gold-accent)]/60 transition-all shadow-paper-sm gap-4"
                     >
                         <div className="space-y-3">
                             <div className="flex items-center justify-between w-full">

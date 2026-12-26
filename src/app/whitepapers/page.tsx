@@ -45,7 +45,7 @@ export default function WhitepapersPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {whitepapers.map((paper) => (
-                    <div key={paper.slug} className="artifact-card group p-6 flex flex-col items-start bg-[var(--card)] border border-[var(--border)] hover:border-[var(--gold-accent)]/30 transition-all">
+                    <div key={paper.slug} className="artifact-card group p-6 flex flex-col items-start glass-card hover:border-[var(--gold-accent)]/30 transition-all">
                         <div className="flex justify-between w-full mb-6">
                             <div className="flex items-center gap-2 text-[10px] font-bold text-[var(--gold-accent)] tracking-widest uppercase">
                                 <ShieldCheck size={12} />

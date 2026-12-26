@@ -26,7 +26,7 @@ export default function Foundry() {
             {/* Matrix View */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* AI 痛点挖掘机 */}
-                <div className="p-8 rounded-[2.5rem] bg-[var(--card)] border border-[var(--border)] shadow-paper-sm relative overflow-hidden group">
+                <div className="p-8 rounded-[2.5rem] glass-card shadow-paper-sm relative overflow-hidden group">
                     <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
                         <Target size={120} />
                     </div>
@@ -75,7 +75,7 @@ export default function Foundry() {
             </div>
 
             {/* Workflow Banner */}
-            <section className="p-12 rounded-[3rem] bg-[var(--card)] border border-[var(--border)] text-center space-y-8 relative overflow-hidden shadow-paper-floating">
+            <section className="p-12 rounded-[3rem] glass-card text-center space-y-8 relative overflow-hidden shadow-paper-floating">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[var(--gold-accent)] to-transparent" />
                 <div className="space-y-4">
                     <h3 className="text-2xl font-bold tracking-tight uppercase flex items-center justify-center gap-3">

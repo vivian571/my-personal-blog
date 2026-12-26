@@ -34,7 +34,7 @@ export default function TagsPage() {
                     <Link
                         key={tag.name}
                         href={`/tags/${encodeURIComponent(tag.name)}`}
-                        className="group relative flex items-center gap-3 px-6 py-4 bg-[var(--card)] border border-[var(--border)] rounded-2xl hover:border-[var(--gold-accent)]/30 hover:shadow-paper-lg transition-all duration-300 active:scale-95"
+                        className="group relative flex items-center gap-3 px-6 py-4 glass-card rounded-2xl hover:border-[var(--gold-accent)]/30 hover:shadow-paper-lg transition-all duration-300 active:scale-95"
                     >
                         <Tag size={14} className="text-[var(--text-secondary)]/30 group-hover:text-[var(--gold-accent)] transition-colors" />
                         <span className="text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--gold-accent)] transition-colors">

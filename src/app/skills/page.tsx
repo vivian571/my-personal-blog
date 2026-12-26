@@ -95,7 +95,7 @@ export default function SkillsPage() {
                                 <Link
                                     key={skill.slug}
                                     href={`/posts/skills/${skill.slug}`}
-                                    className="artifact-card group p-6 flex flex-col h-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--gold-accent)]/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.05)]"
+                                    className="artifact-card group p-6 flex flex-col h-full glass-card hover:border-[var(--gold-accent)]/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.05)]"
                                 >
                                     <div className="w-12 h-12 rounded-xl bg-[var(--gold-accent)]/10 text-[var(--gold-accent)] flex items-center justify-center mb-6 text-2xl group-hover:scale-110 transition-transform duration-300">
                                         {skill.emoji}

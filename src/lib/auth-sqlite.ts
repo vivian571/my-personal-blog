@@ -50,6 +50,14 @@ export const verification = sqliteTable("verification", {
     updatedAt: integer("updated_at", { mode: "timestamp_ms" }),
 });
 
+export const guestbookMessage = sqliteTable("guestbook_message", {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    authorName: text("author_name").notNull(),
+    body: text("body").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+});
+
 const dataDir = path.join(process.cwd(), "data");
 if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
@@ -105,6 +113,13 @@ export async function ensureSqliteAuthTables() {
             created_at INTEGER,
             updated_at INTEGER
         );
+        CREATE TABLE IF NOT EXISTS guestbook_message (
+            id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+            author_name TEXT NOT NULL,
+            body TEXT NOT NULL,
+            created_at INTEGER NOT NULL
+        );
     `);
     initialized = true;
 }
@@ -112,5 +127,5 @@ export async function ensureSqliteAuthTables() {
 void ensureSqliteAuthTables();
 
 export const sqliteDb = drizzle(client, {
-    schema: { user, session, account, verification },
+    schema: { user, session, account, verification, guestbookMessage },
 });
