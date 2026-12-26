@@ -158,8 +158,7 @@ export default function Home() {
                         </div>
                         <h1 className="text-4xl md:text-6xl font-black tracking-tight text-[var(--text-primary)] leading-[1.08]">
                             打造你的
-                            <span className="aurora-text italic font-serif mx-2">数字资产</span>
-                            帝国
+                            <span className="aurora-text italic font-serif ml-2">数字资产</span>
                         </h1>
                         <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
                             基于 Ship-Faster 理念构建。将思想碎片、开源深度拆解、Agent 技能库与商业实验沉淀为可复利的知识资产。
