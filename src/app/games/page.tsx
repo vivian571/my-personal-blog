@@ -78,6 +78,25 @@ export default function GamesPage() {
           </div>
         </div>
       </div>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-black text-[var(--text-primary)]">作品清单</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          {[
+            ["🧋 奶茶叠叠乐", "抖音小站已公开 · 本页可试玩"],
+            ["🐹 语法地鼠", "抖音小站已公开 · 英语语法打地鼠"],
+            ["🌍 地理知识点闯关", "抖音小站首发规划 · 答题自动判定"],
+            ["🔢 有理数回溯闯关", "已上线闯关游戏 · 数学"],
+            ["⚔️ 单词军团", "微信小游戏移植完成 · 待上架"],
+            ["⚗️ 3D 元素周期表", "互动作品 · 化学"],
+          ].map(([name, desc]) => (
+            <div key={name} className="p-4 rounded-2xl glass-card">
+              <p className="font-black text-[var(--text-primary)]">{name}</p>
+              <p className="text-xs text-[var(--text-secondary)] mt-1">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
