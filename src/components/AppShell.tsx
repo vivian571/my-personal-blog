@@ -19,6 +19,7 @@ import {
     Rocket,
     LayoutGrid,
     MessageSquarePlus,
+    Gamepad2,
     LogOut,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -74,6 +75,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <NavItem href="/fragments" icon={<MessageSquareText size={17} />} label="思想碎片" active={isActive("/fragments")} />
                     <NavItem href="/tags" icon={<Tag size={17} />} label="全域标签" active={isActive("/tags")} />
                     <NavItem href="/skills" icon={<Cpu size={17} />} label="Agent 技能 & 万宝箱" active={isActive("/skills")} />
+                    <NavItem href="/games" icon={<Gamepad2 size={17} />} label="互动工坊" active={isActive("/games")} />
                 </div>
             </div>
 
