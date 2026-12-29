@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>30 秒赛博木鱼</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 25%, #1e1b4b, #090d16); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#f8fafc; user-select:none; }
+    .phone { position:relative; width:390px; max-width:100vw; height:760px; max-height:100vh; border-radius:28px; background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.1); padding:22px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; overflow:hidden; }
+    .hud { width:100%; display:flex; justify-content:space-between; font-size:13px; font-weight:800; }
+    .pill { background:rgba(255,255,255,0.08); padding:7px 12px; border-radius:999px; cursor:pointer; }
+    .muyu { width:180px; height:180px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fbbf24, #b45309); display:flex; align-items:center; justify-content:center; font-size:76px; cursor:pointer; box-shadow:0 0 50px rgba(251,191,36,0.35); transition:transform 0.08s ease-out; }
+    .muyu:active { transform:scale(0.9); }
+    .pop { position:absolute; font-size:16px; font-weight:900; color:#fde047; pointer-events:none; animation:floatUp 0.7s ease-out forwards; }
+    @keyframes floatUp { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-60px); } }
+  </style>
+</head>
+<body>
+  <div class="phone" id="stage">
+    <div class="hud"><span class="pill" id="count">功德 0</span><span class="pill" id="muteBtn">🔊</span></div>
+    <div style="text-align:center">
+      <div class="muyu" id="muyu">🪵</div>
+      <p style="font-size:13px;color:#94a3b8;margin-top:18px">轻敲木鱼 · 焦虑 -1 · 功德 +1</p>
+    </div>
+    <div style="font-size:12px;color:#64748b">纯解压无尽模式 · 随时敲两下</div>
+  </div>
+  <script>
+    let count = 0, muted = false, ctx = null;
+    const WORDS = ['功德 +1','焦虑 -1','内耗 -1','心平气和','Bug 退散'];
+    function dong() {
+      if (muted) return;
+      try {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(520, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(280, ctx.currentTime + 0.12);
+        g.gain.setValueAtTime(0.14, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.14);
+      } catch {}
+    }
+    document.getElementById('muyu').addEventListener('pointerdown', (e) => {
+      count++; document.getElementById('count').textContent = '功德 ' + count;
+      dong();
+      const p = document.createElement('div'); p.className = 'pop';
+      p.textContent = WORDS[count % WORDS.length];
+      const r = document.getElementById('stage').getBoundingClientRect();
+      p.style.left = (e.clientX - r.left - 24) + 'px'; p.style.top = (e.clientY - r.top - 20) + 'px';
+      document.getElementById('stage').appendChild(p);
+      setTimeout(() => p.remove(), 700);
+    });
+    document.getElementById('muteBtn').onclick = () => { muted = !muted; document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊'; };
+  </script>
+</body>
+</html>

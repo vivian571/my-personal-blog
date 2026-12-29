@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>30 秒薪水保卫战</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#0f172a,#312e81); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; user-select:none; overflow:hidden; }
+    .phone { position:relative; width:390px; max-width:100vw; height:760px; max-height:100vh; border-radius:28px; overflow:hidden; background:#0b1120; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+    canvas { display:block; width:100%; height:100%; touch-action:none; }
+    .hud { position:absolute; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; pointer-events:none; }
+    .pill { background:rgba(15,23,42,0.8); border:1px solid rgba(148,163,184,0.25); color:#f8fafc; padding:6px 12px; border-radius:999px; font-size:13px; font-weight:800; }
+    .overlay { position:absolute; inset:0; background:rgba(11,17,32,0.86); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; padding:24px; }
+    .card { width:100%; background:#111827; border:1px solid #1f2937; border-radius:24px; padding:24px; text-align:center; color:#f8fafc; }
+    .btn { width:100%; border:none; border-radius:16px; padding:14px; font-size:15px; font-weight:900; cursor:pointer; background:linear-gradient(120deg,#f59e0b,#ec4899); color:#fff; margin-top:12px; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <canvas id="c" width="390" height="760"></canvas>
+    <div class="hud"><div class="pill" id="timer">30.0s</div><div class="pill" id="money">¥1000</div></div>
+    <div class="overlay" id="startOverlay">
+      <div class="card">
+        <h1>👛 薪水保卫战</h1>
+        <p style="font-size:13px;color:#94a3b8;line-height:1.6">左右拖动钱包：<br>接住 <b>💰年终奖 / 🧧退税</b><br>躲开 <b>🔄自动续费 / 📦满减剁手</b></p>
+        <button class="btn" id="startBtn">开始保卫</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="endOverlay">
+      <div class="card">
+        <h1 id="endTitle">年度守财神</h1>
+        <p id="endSub" style="font-size:14px;color:#94a3b8"></p>
+        <button class="btn" id="retryBtn">再守一轮</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const c = document.getElementById('c'), ctx = c.getContext('2d');
+    const GOOD = [{t:'💰 年终奖', v:300, c:'#22c55e'}, {t:'🧧 退税', v:200, c:'#34d399'}, {t:'💎 加班费', v:150, c:'#38bdf8'}];
+    const BAD = [{t:'🔄 自动续费', v:-200, c:'#f43f5e'}, {t:'📦 满减剁手', v:-250, c:'#fb7185'}, {t:'🧋 奶茶', v:-120, c:'#f97316'}];
+    let px = 195, money = 1000, remain = 30000, playing = false, items = [], pops = [], spawnT = 0, last = performance.now();
+    function start(){ px=195; money=1000; remain=30000; playing=true; items=[]; pops=[]; document.getElementById('startOverlay').classList.add('hidden'); document.getElementById('endOverlay').classList.add('hidden'); }
+    function move(clientX){ const r = c.getBoundingClientRect(); px = Math.max(36, Math.min(354, (clientX - r.left) * (390 / r.width))); }
+    c.addEventListener('pointerdown', e => move(e.clientX));
+    c.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') move(e.clientX); });
+    document.getElementById('startBtn').onclick = start; document.getElementById('retryBtn').onclick = start;
+    function loop(ts){
+      const dt = Math.min(0.05, (ts - last)/1000); last = ts;
+      ctx.fillStyle = '#0b1120'; ctx.fillRect(0, 0, 390, 760);
+      if (playing) {
+        remain = Math.max(0, remain - dt * 1000);
+        spawnT -= dt;
+        if (spawnT <= 0) {
+          spawnT = 0.36;
+          const isGood = Math.random() < 0.45;
+          const tpl = (isGood ? GOOD : BAD)[Math.floor(Math.random() * 3)];
+          items.push({ ...tpl, x: 40 + Math.random()*310, y: -20, vy: 220 + Math.random()*140 });
+        }
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i]; it.y += it.vy * dt;
+          if (Math.abs(it.x - px) < 48 && Math.abs(it.y - 680) < 34) {
+            money = Math.max(0, money + it.v);
+            pops.push({ x: it.x, y: 650, text: (it.v > 0 ? '+' : '') + it.v, color: it.c, a: 1 });
+            items.splice(i, 1); continue;
+          }
+          if (it.y > 790) items.splice(i, 1);
+        }
+        if (remain <= 0) {
+          playing = false;
+          document.getElementById('endTitle').textContent = money >= 2500 ? '🏆 年度守财神' : money >= 1200 ? '✨ 稳健攒钱手' : '💸 月光体验官';
+          document.getElementById('endSub').textContent = '30 秒最终余额：¥' + money;
+          document.getElementById('endOverlay').classList.remove('hidden');
+        }
+      }
+      for (const it of items) {
+        ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.roundRect(it.x-48, it.y-16, 96, 32, 12); ctx.fill();
+        ctx.fillStyle = it.c; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(it.t, it.x, it.y);
+      }
+      // Wallet
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.roundRect(px-38, 664, 76, 38, 14); ctx.fill();
+      ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('👛', px, 683);
+      for (let i = pops.length - 1; i >= 0; i--) {
+        const p = pops[i]; p.y -= 45 * dt; p.a -= 1.6 * dt;
+        if (p.a <= 0) { pops.splice(i, 1); continue; }
+        ctx.globalAlpha = p.a; ctx.fillStyle = p.color; ctx.font = '900 18px sans-serif'; ctx.fillText(p.text, p.x, p.y); ctx.globalAlpha = 1;
+      }
+      document.getElementById('timer').textContent = (remain/1000).toFixed(1) + 's';
+      document.getElementById('money').textContent = '¥' + money;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

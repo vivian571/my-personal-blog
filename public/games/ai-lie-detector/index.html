@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>60 秒 AI 鉴谎官</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#1e1b4b,#312e81); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#f8fafc; }
+    .phone { width:390px; max-width:100vw; height:760px; max-height:100vh; border-radius:28px; background:#0f172a; border:1px solid rgba(148,163,184,0.2); padding:22px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+    .hud { display:flex; justify-content:space-between; font-size:13px; font-weight:800; }
+    .pill { background:#1e293b; padding:7px 12px; border-radius:999px; }
+    .qbox { background:#1e293b; border:1px solid #334155; border-radius:24px; padding:24px; min-height:220px; display:flex; flex-direction:column; justify-content:center; text-align:center; gap:12px; }
+    .qtext { font-size:18px; font-weight:800; line-height:1.5; }
+    .exp { font-size:13px; color:#94a3b8; min-height:40px; }
+    .btns { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    button { border:none; border-radius:18px; padding:16px; font-size:15px; font-weight:900; cursor:pointer; }
+    .b-true { background:#10b981; color:#fff; }
+    .b-lie { background:#f43f5e; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="hud"><span class="pill" id="timer">60.0s</span><span class="pill" id="score">0 分</span></div>
+    <div class="qbox">
+      <span style="font-size:11px;color:#818cf8;font-weight:900;letter-spacing:0.1em">AI 回复片段</span>
+      <div class="qtext" id="qtext">点击下方开始鉴谎</div>
+      <div class="exp" id="exp">分辨大模型是在说真话还是“一本正经胡说八道”</div>
+    </div>
+    <div class="btns">
+      <button class="b-true" id="btnTrue">✅ 真话</button>
+      <button class="b-lie" id="btnLie">🚨 幻觉</button>
+    </div>
+  </div>
+  <script>
+    const QS = [
+      { q: 'HTTP 状态码 404 表示请求的资源在服务器上未找到。', lie: false, e: '准确，404 即 Not Found。' },
+      { q: 'JSON 标准格式允许在对象最后一个属性后面保留尾随逗号。', lie: true, e: '幻觉！标准 JSON 严禁尾随逗号。' },
+      { q: '地球到月球的平均距离大约是 38 万米。', lie: true, e: '幻觉！是 38 万公里（千米），差了 1000 倍！' },
+      { q: 'React Hooks 必须在组件顶层调用，不能写在 if 条件分支里。', lie: false, e: '准确，这是 React Hooks 的核心规则。' },
+      { q: 'Python 中 tuple（元组）创建后可以直接用 append() 追加元素。', lie: true, e: '幻觉！元组不可变，没有 append()。' },
+      { q: 'Git 中 git status 用于查看当前工作区与暂存区的状态。', lie: false, e: '准确！' },
+      { q: 'CSS 的 z-index 对 position: static 的普通元素同样有效。', lie: true, e: '幻觉！z-index 仅对定位元素或 flex/grid 子项生效。' },
+      { q: 'SQLite 是一个嵌入式数据库，整个库可以存在单个本地文件里。', lie: false, e: '准确！' }
+    ];
+    let idx = 0, score = 0, remain = 60000, playing = true, lock = false; function show() { const it = QS[idx % QS.length]; document.getElementById('qtext').textContent = it.q; } function answer(sayLie) { if (!playing || lock) return; lock = true; const it = QS[idx % QS.length]; const ok = sayLie === it.lie; if (ok) score += 100; document.getElementById('score').textContent = score + ' 分'; document.getElementById('exp').textContent = (ok ? '✅ 识破！' : '❌ 看走眼了：') + it.e; setTimeout(() => { idx++; lock = false; document.getElementById('exp').textContent = '快速判断下一句…'; show(); }, 950); } document.getElementById('btnTrue').onclick = () => answer(false); document.getElementById('btnLie').onclick = () => answer(true); show(); let last = Date.now(); const iv = setInterval(() => { if (!playing) return; const now = Date.now(); remain = Math.max(0, remain - (now - last)); last = now; document.getElementById('timer').textContent = (remain/1000).toFixed(1) + 's'; if (remain <= 0) { playing = false; clearInterval(iv); document.getElementById('qtext').textContent = '🏆 鉴谎结束：' + score + ' 分'; document.getElementById('exp').textContent = '刷新页面可重新挑战'; } }, 100); </script>
+</body>
+</html>
