@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>守过30波算你赢！金库与印钞机</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#0f172a,#1e3a8a); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#f8fafc; }
+    .phone { width:390px; max-width:100vw; height:760px; max-height:100vh; border-radius:28px; background:#0b1120; border:1px solid rgba(148,163,184,0.2); padding:20px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+    .top { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:800; }
+    .badge { padding:6px 12px; border-radius:999px; background:rgba(56,189,248,0.15); color:#38bdf8; }
+    .meter-box { background:#111827; border:1px solid #1f2937; border-radius:20px; padding:16px; space-y:12px; }
+    .bar-wrap { height:18px; background:#1e293b; border-radius:999px; overflow:hidden; position:relative; margin:8px 0 14px; }
+    .safe-zone { position:absolute; left:25%; width:50%; top:0; bottom:0; background:rgba(34,197,94,0.2); border-left:2px dashed #22c55e; border-right:2px dashed #22c55e; }
+    .bar { height:100%; width:50%; background:linear-gradient(90deg,#38bdf8,#f59e0b); transition:width 0.25s; }
+    .event { background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); border-radius:18px; padding:16px; text-align:center; }
+    .event h2 { margin:0 0 6px; font-size:18px; color:#fbbf24; }
+    .event p { margin:0; font-size:13px; color:#cbd5e1; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button { border:none; border-radius:16px; padding:15px 10px; font-size:14px; font-weight:900; cursor:pointer; }
+    .btn-gold { background:linear-gradient(120deg,#f59e0b,#eab308); color:#0f172a; }
+    .btn-print { background:linear-gradient(120deg,#38bdf8,#6366f1); color:#fff; }
+    .status { text-align:center; font-size:13px; color:#94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="top"><span class="badge" id="wave">第 1 / 30 波</span><span id="score">信用度 100</span></div>
+    <div class="meter-box">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>🪙 黄金储备</span><span id="goldVal">50%</span></div>
+      <div class="bar-wrap"><div class="safe-zone"></div><div class="bar" id="goldBar"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>💵 市场通胀</span><span id="infVal">50%</span></div>
+      <div class="bar-wrap"><div class="safe-zone"></div><div class="bar" id="infBar"></div></div>
+      <p style="margin:0;font-size:11px;color:#94a3b8;text-align:center">虚线绿区 (25%~75%) 为安全平衡区，任一指标归零或爆表即崩盘</p>
+    </div>
+    <div class="event">
+      <h2 id="evTitle">准备就绪</h2>
+      <p id="evDesc">点击下方决策按钮，平衡金库与印钞机，撑过 30 波！</p>
+    </div>
+    <div class="actions">
+      <button class="btn-gold" id="btnTighten">🪙 回收货币 (+金 -胀)</button>
+      <button class="btn-print" id="btnPrint">💵 开机印钞 (-金 +胀)</button>
+    </div>
+    <div class="status" id="status">每回合都会随机触发市场冲击</div>
+  </div>
+  <script>
+    const EVENTS = [
+      { title:'⚡ 挤兑风波', dGold:-14, dInf:-6, desc:'储户恐慌取金，黄金储备骤降！' },
+      { title:'🔥 大宗涨价', dGold:+4, dInf:+16, desc:'物价飞涨，市场通胀飙升！' },
+      { title:'🌊 流动性枯竭', dGold:-8, dInf:-15, desc:'资金链紧绷，急需适度放水！' },
+      { title:'🏦 央行购金', dGold:+14, dInf:+5, desc:'黄金回流金库，信心回升！' }
+    ];
+    let wave = 1, gold = 50, inf = 50, over = false;
+    function updateUI(msg) {
+      document.getElementById('wave').textContent = '第 ' + Math.min(30, wave) + ' / 30 波';
+      document.getElementById('goldVal').textContent = gold + '%';
+      document.getElementById('infVal').textContent = inf + '%';
+      document.getElementById('goldBar').style.width = Math.max(0, Math.min(100, gold)) + '%';
+      document.getElementById('infBar').style.width = Math.max(0, Math.min(100, inf)) + '%';
+      if (msg) document.getElementById('status').textContent = msg;
+    }
+    function act(dg, di) {
+      if (over) { wave = 1; gold = 50; inf = 50; over = false; document.getElementById('evTitle').textContent = '新局开始'; document.getElementById('evDesc').textContent = '稳住双秤，冲向第 30 波！'; updateUI('重新调度中...'); return; }
+      const ev = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+      gold = Math.max(0, Math.min(100, gold + dg + ev.dGold));
+      inf = Math.max(0, Math.min(100, inf + di + ev.dInf));
+      document.getElementById('evTitle').textContent = ev.title;
+      document.getElementById('evDesc').textContent = ev.desc;
+      if (gold <= 10 || gold >= 95 || inf <= 10 || inf >= 95) {
+        over = true; document.getElementById('evTitle').textContent = '💥 金融体系失衡';
+        document.getElementById('evDesc').textContent = '你在第 ' + wave + ' 波崩盘！再点任意按钮重开';
+      } else if (wave >= 30) {
+        over = true; document.getElementById('evTitle').textContent = '🏆 守过 30 波！';
+        document.getElementById('evDesc').textContent = '恭喜！你成功稳住了金本位与信用货币！点按钮再来一局';
+      } else {
+        wave++;
+      }
+      updateUI();
+    }
+    document.getElementById('btnTighten').onclick = () => act(+12, -12);
+    document.getElementById('btnPrint').onclick = () => act(-10, +14);
+    updateUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>课堂随机点名器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#f6d365,#fda085); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+    .phone { width:390px; max-width:100vw; height:760px; max-height:100vh; border-radius:28px; background:#fffaf0; padding:22px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 24px 60px rgba(80,40,10,0.25); color:#3d2c22; }
+    h1 { margin:0; font-size:22px; text-align:center; }
+    .stage { background:#fff; border:2px solid #fde68a; border-radius:24px; padding:34px 16px; text-align:center; box-shadow:0 12px 28px -10px rgba(217,119,6,0.18); }
+    .name { font-size:36px; font-weight:900; color:#d97706; min-height:48px; }
+    .sub { font-size:12px; color:#92400e; margin-top:8px; }
+    textarea { width:100%; height:140px; border-radius:16px; border:1px solid #e5e7eb; padding:12px; font-size:13px; resize:none; font-family:inherit; }
+    .btn { width:100%; border:none; border-radius:16px; padding:15px; font-size:16px; font-weight:900; cursor:pointer; background:linear-gradient(120deg,#f59e0b,#ef4444); color:#fff; }
+    .row { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; color:#78350f; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <h1>🎲 课堂随机点名器</h1>
+    <div class="stage">
+      <div class="name" id="picked">准备就绪</div>
+      <div class="sub" id="remain">点击下方开始随机抽取</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="row"><span>名单（每行或空格分隔）</span><label><input type="checkbox" id="noRepeat" checked /> 不重复抽取</label></div>
+      <textarea id="list">林小安
+陈以序
+苏清歌
+周星河
+陆知行
+顾念初
+沈默
+叶知秋</textarea>
+    </div>
+    <button class="btn" id="rollBtn">立即点名</button>
+  </div>
+  <script>
+    let used = new Set();
+    function getNames() { return document.getElementById('list').value.split(/[\n,，\s]+/).map(s=>s.trim()).filter(Boolean); }
+    document.getElementById('rollBtn').onclick = () => {
+      const all = getNames();
+      if (!all.length) return;
+      const noRep = document.getElementById('noRepeat').checked;
+      let pool = noRep ? all.filter(n => !used.has(n)) : all;
+      if (!pool.length) { used.clear(); pool = all; }
+      let ticks = 0;
+      const iv = setInterval(() => {
+        document.getElementById('picked').textContent = pool[Math.floor(Math.random()*pool.length)];
+        if (++ticks >= 12) {
+          clearInterval(iv);
+          const final = pool[Math.floor(Math.random()*pool.length)];
+          if (noRep) used.add(final);
+          document.getElementById('picked').textContent = '✨ ' + final;
+          document.getElementById('remain').textContent = noRep ? '本轮剩余 ' + (all.length - used.size) + ' 人' : '共 ' + all.length + ' 人';
+        }
+      }, 45);
+    };
+  </script>
+</body>
+</html>
