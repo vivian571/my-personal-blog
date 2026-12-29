@@ -56,6 +56,7 @@ const GAMES: GameItem[] = [
   },
   {
     id: "grammar-whack",
+    playUrl: "/games/grammar-whack/index.html",
     title: "60 秒语法打地鼠，你能得几分？",
     badgeTitle: "语法打地鼠 · 反应力极限",
     category: "知识益智",
@@ -71,6 +72,7 @@ const GAMES: GameItem[] = [
   },
   {
     id: "vault-printer",
+    playUrl: "/games/vault-printer/index.html",
     title: "守过30波算你赢！金库与印钞机",
     badgeTitle: "金库与印钞机 · 双秤调度",
     category: "策略经营",
@@ -84,6 +86,7 @@ const GAMES: GameItem[] = [
   },
   {
     id: "random-picker",
+    playUrl: "/games/random-picker/index.html",
     title: "一秒点名不纠结：课堂随机点名器",
     badgeTitle: "随机点名器 · 效率利器",
     category: "手速反应",
