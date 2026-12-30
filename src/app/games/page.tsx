@@ -2,19 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Gamepad2,
-  QrCode,
-  Play,
-  Copy,
-  Check,
-  X,
-  ExternalLink,
-  Flame,
-  SlidersHorizontal,
-  Heart,
-} from "lucide-react";
+import { ArrowLeft, Gamepad2, Sparkles, Play, Copy, Check, X, ExternalLink, Flame, SlidersHorizontal, Heart, QrCode } from "lucide-react";
 
 interface GameItem {
   id: string;
@@ -52,7 +40,7 @@ const GAMES: GameItem[] = [
     douyinToken: "#抖音小站 30秒奶茶叠叠乐，你能叠几层？上抖音搜话题 #抖音小站 挑战隐藏款茶饮大师！",
     summary: "单指落下配料层，精准对齐触发 PERFECT 金圈连击，连续 3 次自动加宽回血，最后 10 秒双倍加单！",
     featured: true,
-    statusText: "网页已可玩 · 抖音已投稿",
+    statusText: "网页已可玩 · 抖音已投稿"
   },
   {
     id: "grammar-whack",
@@ -68,7 +56,7 @@ const GAMES: GameItem[] = [
     douyinQr: "/games/qrcode/grammar_douyin_qr.png",
     douyinToken: "#抖音小站 60秒语法打地鼠，你能得几分？上抖音搜话题 #抖音小站 测测你的语感反应！",
     summary: "60 秒限时语感连击，错位词精准反弹，纯本地零等待计分机制。",
-    statusText: "网页已可玩 · 抖音已投稿",
+    statusText: "网页已可玩 · 抖音已投稿"
   },
   {
     id: "vault-printer",
@@ -82,7 +70,7 @@ const GAMES: GameItem[] = [
     playUrl: "/games/vault-printer/index.html",
     douyinToken: "#抖音小站 #金库与印钞机 策略资产调度原型正在打磨中，敬请期待！",
     summary: "双秤调度机制：平衡金本位与信用货币，化解 30 波流动性枯竭与恶性通胀。",
-    statusText: "网页已可玩 · 原型试玩",
+    statusText: "网页已可玩 · 原型试玩"
   },
   {
     id: "random-picker",
@@ -96,7 +84,7 @@ const GAMES: GameItem[] = [
     playUrl: "/games/random-picker/index.html",
     douyinToken: "#小工具 纯本地轻量点名器，开箱即用免安装免登录。",
     summary: "纯本地课堂随机抽选工具，专为教师与主持人设计的高帧率转盘。",
-    statusText: "网页已可玩 · 小红书工具",
+    statusText: "网页已可玩 · 小红书工具"
   },
   {
     id: "salary-guard",
@@ -110,7 +98,7 @@ const GAMES: GameItem[] = [
     playUrl: "/games/salary-guard/index.html",
     douyinToken: "#抖音小站 30秒薪水保卫战，你能守住多少年终奖？",
     summary: "左右拖动钱包接住年终奖/退税，躲开自动续费与满减剁手陷阱。",
-    statusText: "网页已可玩 · 痛点原型",
+    statusText: "网页已可玩 · 痛点原型"
   },
   {
     id: "ai-lie-detector",
@@ -124,7 +112,7 @@ const GAMES: GameItem[] = [
     playUrl: "/games/ai-lie-detector/index.html",
     douyinToken: "#抖音小站 #B站Toy 60秒AI鉴谎官，你能识破几句大模型幻觉？",
     summary: "快速分辨大模型回答里的真实知识与一本正经的胡说八道。",
-    statusText: "网页已可玩 · AI 原型",
+    statusText: "网页已可玩 · AI 原型"
   },
   {
     id: "quick-choice",
@@ -138,7 +126,7 @@ const GAMES: GameItem[] = [
     playUrl: "/games/quick-choice/index.html",
     douyinToken: "#小工具 30秒直觉快选，午饭/周末/买不买一秒搞定！",
     summary: "30 秒极速滑卡二选一，专治午饭吃什么、周末去哪和剁手纠结。",
-    statusText: "网页已可玩 · 痛点原型",
+    statusText: "网页已可玩 · 痛点原型"
   },
   {
     id: "cyber-muyu",
@@ -152,8 +140,64 @@ const GAMES: GameItem[] = [
     playUrl: "/games/cyber-muyu/index.html",
     douyinToken: "#抖音小站 赛博木鱼：轻敲一下，焦虑减一，功德加一！",
     summary: "纯解压物理敲击反馈与清脆木鱼音效，随时随地缓解职场内耗。",
-    statusText: "网页已可玩 · 解压原型",
+    statusText: "网页已可玩 · 解压原型"
   },
+  {
+    id: "prompt-roulette",
+    title: "30 秒 Prompt 盲盒抽卡",
+    badgeTitle: "Prompt 盲盒 · 灵感炼金",
+    category: "知识益智",
+    categoryTag: "知识益智 · AI 咒语",
+    author: "以安序工坊",
+    authorTag: "痛点新游",
+    gradient: "linear-gradient(135deg, #312e81 0%, #701a75 100%)",
+    playUrl: "/games/prompt-roulette/index.html",
+    douyinToken: "#抖音小站 30秒Prompt盲盒抽卡，一键解锁神级AI调优咒语！",
+    summary: "汇集全网最强分布式架构、论文脱水与副业SaaS生成咒语，一键盲盒抽取。",
+    statusText: "网页已可玩 · 灵感原型"
+  },
+  {
+    id: "deadline-escape",
+    title: "30 秒 DD占线逃生",
+    badgeTitle: "DD占线逃生 · 极限躲避",
+    category: "手速反应",
+    categoryTag: "手速反应 · 职场解压",
+    author: "以安序工坊",
+    authorTag: "痛点新游",
+    gradient: "linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)",
+    playUrl: "/games/deadline-escape/index.html",
+    douyinToken: "#抖音小站 30秒DD占线逃生：疯狂躲避老板催稿与紧急Bug轰炸！",
+    summary: "单指灵巧走位，在 30 秒内疯狂躲避催稿弹幕与突发 Bug 轰炸。",
+    statusText: "网页已可玩 · 反应原型"
+  },
+  {
+    id: "bug-squasher",
+    title: "30 秒 Bug 终结者",
+    badgeTitle: "Bug 终结者 · 极速Debug",
+    category: "手速反应",
+    categoryTag: "手速反应 · 程序员解压",
+    author: "以安序工坊",
+    authorTag: "痛点新游",
+    gradient: "linear-gradient(135deg, #18181b 0%, #27272a 100%)",
+    playUrl: "/games/bug-squasher/index.html",
+    douyinToken: "#抖音小站 30秒Bug终结者：发现线上报错，点击红框迅速修复！",
+    summary: "30 秒内精准点击消灭跳出来的线上 Bug，体验爽快高频 Debug 节奏。",
+    statusText: "网页已可玩 · 手速原型"
+  },
+  {
+    id: "vibe-fortune",
+    title: "30 秒赛博运势盲盒",
+    badgeTitle: "赛博运势 · Vibe Coding",
+    category: "手作解压",
+    categoryTag: "手作解压 · 每日上上签",
+    author: "以安序工坊",
+    authorTag: "痛点新游",
+    gradient: "linear-gradient(135deg, #4c1d95 0%, #0f172a 100%)",
+    playUrl: "/games/vibe-fortune/index.html",
+    douyinToken: "#抖音小站 30秒赛博运势：测一测你今天的AI编程与副业爆发指数！",
+    summary: "一键摇一摇测今日 AI 编程运势，收获全栈觉醒与 Agent 附体上上签。",
+    statusText: "网页已可玩 · 运势原型"
+  }
 ];
 
 export default function GamesHubPage() {
@@ -179,6 +223,10 @@ export default function GamesHubPage() {
     }
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const toggleLike = (id: string) => {
+    setLikedMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -387,8 +435,7 @@ export default function GamesHubPage() {
               onClick={() => handleCopy(qrGame.id, qrGame.douyinToken)}
               className="w-full py-2.5 rounded-xl bg-[var(--gold-accent)] text-[var(--gold-accent-fg)] text-xs font-black shadow-md hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5"
             >
-              {copiedId === qrGame.id ? <Check size={14} /> : <Copy size={14} />}
-              {copiedId === qrGame.id ? "口令已复制！" : "复制作品分享口令"}
+              {copiedId === qrGame.id ? <><Check size={14} /> 口令已复制！</> : <><Copy size={14} /> 复制口令</>}
             </button>
           </div>
         </div>
