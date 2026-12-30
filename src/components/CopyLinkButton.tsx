@@ -27,7 +27,7 @@ export function CopyLinkButton({ className = "" }: { className?: string }) {
         <button
             type="button"
             onClick={handleCopy}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--gold-accent)] hover:border-[var(--gold-accent)]/50 transition-all ${className}`}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-card text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--gold-accent)] hover:border-[var(--gold-accent)]/50 transition-all ${className}`}
         >
             {copied ? (
                 <>

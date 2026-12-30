@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>30 秒赛博运势盲盒</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#4c1d95,#0f172a); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:#f8fafc; }
+    .phone { width:390px; max-width:100vw; height:760px; max-height:100vh; border-radius:28px; background:#111827; border:1px solid rgba(255,255,255,0.12); padding:26px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 24px 60px rgba(0,0,0,0.5); text-align:center; }
+    .card { background:rgba(30,41,59,0.8); border:1px solid rgba(167,139,250,0.3); border-radius:26px; padding:36px 20px; flex:1; display:flex; flex-direction:column; justify-content:center; gap:16px; margin:16px 0; }
+    .fortune { font-size:32px; font-weight:900; color:#f472b6; }
+    .sub { font-size:14px; color:#94a3b8; line-height:1.6; }
+    .btn { width:100%; border:none; border-radius:18px; padding:16px; font-size:16px; font-weight:900; cursor:pointer; background:linear-gradient(120deg,#ec4899,#8b5cf6); color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div style="font-size:13px;font-weight:800;color:#a78bfa">🔮 Vibe Coding 每日赛博运势</div>
+    <div class="card">
+      <div class="fortune" id="fTitle">今日上上签</div>
+      <div class="sub" id="fSub">点击下方按钮，测一测你今天的 AI 编程与副业爆发指数！</div>
+    </div>
+    <button class="btn" id="drawBtn">🎲 摇一摇测运势</button>
+  </div>
+  <script>
+    const FORTUNES = [
+      { t: '🚀 大吉·Agent 附体', s: '今日写代码如神助，Bug 自动绕着走，PR 一次性顺利通过！'},
+      { t: '⚡ 中吉·灵感井喷', s: '脑子里同时冒出 3 个伟大的微SaaS构想，马上去开个新项目！'},
+      { t: '☕ 小吉·摸鱼大吉', s: '适合喝咖啡、刷 X 和看开源项目，低功耗运转也有好运降临。'},
+      { t: '🔮 上上吉·全栈觉醒', s: '不仅前端惊艳，连平时最头疼的数据库迁移也瞬间顺畅通关！'}
+    ];
+    let i = 0;
+    document.getElementById('drawBtn').onclick = () => {
+      i++; const f = FORTUNES[i % FORTUNES.length];
+      document.getElementById('fTitle').textContent = f.t;
+      document.getElementById('fSub').textContent = f.s;
+    };
+  </script>
+</body>
+</html>

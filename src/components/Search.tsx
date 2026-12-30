@@ -112,7 +112,7 @@ export function Search() {
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4 backdrop-blur-sm bg-black/20">
             <div
                 ref={searchRef}
-                className="w-full max-w-2xl bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200"
+                className="w-full max-w-2xl glass-card rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200"
             >
                 <div className="p-4 flex items-center gap-4 border-b border-[var(--border)]">
                     <SearchIcon size={20} className="text-[var(--gold-accent)]" />

@@ -38,8 +38,8 @@ export default function EvolutionTimeline() {
           key={item.phase}
           className={`relative p-6 rounded-3xl border transition-all ${
             item.active
-              ? "bg-[var(--card)] border-[var(--gold-accent)]/40 shadow-lg"
-              : "bg-[var(--card)]/60 border-[var(--border)] hover:border-[var(--gold-accent)]/30"
+              ? "glass-card border-[var(--gold-accent)]/40 shadow-lg"
+              : "glass-card hover:border-[var(--gold-accent)]/30"
           }`}
         >
           <div className="flex items-center justify-between mb-4">

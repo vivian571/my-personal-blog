@@ -198,8 +198,8 @@ export default function GardenSkillsShowcase() {
               onClick={() => setActiveTab(key)}
               className={`flex items-center gap-3 p-4 rounded-xl border text-left transition-all duration-300 ${
                 isSelected
-                  ? "bg-[var(--card)] border-[var(--gold-accent)] shadow-[0_0_15px_rgba(37,99,235,0.05)] dark:shadow-[0_0_15px_rgba(212,175,55,0.05)]"
-                  : "bg-[var(--card)]/50 border-[var(--border)] hover:border-[var(--text-secondary)]/50"
+                  ? "glass-card border-[var(--gold-accent)] shadow-[0_0_15px_rgba(37,99,235,0.05)] dark:shadow-[0_0_15px_rgba(212,175,55,0.05)]"
+                  : "glass-card/50 border-[var(--border)] hover:border-[var(--text-secondary)]/50"
               }`}
             >
               <span className="text-2xl">{detail.emoji}</span>
@@ -339,7 +339,7 @@ export default function GardenSkillsShowcase() {
                       className={`px-3 py-1 text-xs font-bold rounded-full border transition-all ${
                         videoTheme === theme
                           ? "bg-[var(--gold-accent)] text-white border-[var(--gold-accent)]"
-                          : "bg-[var(--card)]/50 border-[var(--border)] text-[var(--text-secondary)] hover:border-gray-400"
+                          : "glass-card/50 border-[var(--border)] text-[var(--text-secondary)] hover:border-gray-400"
                       }`}
                     >
                       {theme}
@@ -492,7 +492,7 @@ export default function GardenSkillsShowcase() {
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all ${
                         designRecipe === recipe.id
                           ? "bg-[var(--gold-accent)] text-white border-[var(--gold-accent)]"
-                          : "bg-[var(--card)] border-[var(--border)] text-[var(--text-secondary)] hover:border-gray-400"
+                          : "glass-card border-[var(--border)] text-[var(--text-secondary)] hover:border-gray-400"
                       }`}
                     >
                       {recipe.name}
@@ -641,7 +641,7 @@ export default function GardenSkillsShowcase() {
                     className={`p-3 border rounded-xl text-left transition-all ${
                       imageCategory === cat.id
                         ? "bg-[var(--gold-accent)]/10 border-[var(--gold-accent)]"
-                        : "bg-[var(--card)] border-[var(--border)] hover:border-gray-400"
+                        : "glass-card border-[var(--border)] hover:border-gray-400"
                     }`}
                   >
                     <p className="text-sm font-bold text-[var(--text-primary)]">{cat.label}</p>
@@ -662,7 +662,7 @@ export default function GardenSkillsShowcase() {
                         className={`px-2.5 py-1 text-xs font-bold rounded border transition-all ${
                           imageMode === m
                             ? "bg-[var(--text-primary)] text-[var(--background)] border-[var(--text-primary)]"
-                            : "bg-[var(--card)] border-[var(--border)] text-[var(--text-secondary)]"
+                            : "glass-card border-[var(--border)] text-[var(--text-secondary)]"
                         }`}
                       >
                         {m}
@@ -687,7 +687,7 @@ export default function GardenSkillsShowcase() {
                 </div>
 
                 {/* 运行模式说明 */}
-                <div className="flex gap-2 items-center text-xs text-[var(--text-secondary)] bg-[var(--card)] p-2.5 rounded-lg border border-[var(--border)]">
+                <div className="flex gap-2 items-center text-xs text-[var(--text-secondary)] glass-card p-2.5 rounded-lg border border-[var(--border)]">
                   <ShieldCheck className="w-4 h-4 text-green-500 flex-shrink-0" />
                   <span>
                     {imageMode === "Mode-A" && "🟢 自动检测到本地 API 通信通道：将直接下载生成图片，并自动输出伴生 JSON 元数据进行版本化归档。"}

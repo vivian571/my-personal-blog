@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Dict, Set, Tuple
 
 WECHAT_DOCS_ROOT = Path("/Users/ax/wechat-publisher/wechat/documents")
-BLOG_CONTENT_ROOT = Path("/Users/ax/Documents/GitHub/my-personal-blog/content/wechat")
+BLOG_CONTENT_ROOT = Path(__file__).resolve().parent.parent / "content" / "wechat"
 
 CATEGORY_MAPPING = {
     "AI流习社": {"slug": "ai_flow_club", "tag": "AI Tech", "name": "AI 流习社"},

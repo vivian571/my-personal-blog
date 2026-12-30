@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>30 秒清洁解压</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0ea5e9,#6366f1);font-family:-apple-system,sans-serif;user-select:none;overflow:hidden}.phone{position:relative;width:390px;max-width:100vw;height:760px;max-height:100vh;border-radius:28px;overflow:hidden;background:#0f172a;box-shadow:0 24px 60px rgba(0,0,0,.4)}canvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}.pill{background:rgba(255,255,255,.9);color:#0f172a;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:900}</style></head>
+<body><div class="phone"><canvas id="c" width="390" height="760"></canvas><div class="hud"><div class="pill" id="timer">30.0s</div><div class="pill" id="pct">清洁 0%</div></div></div>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');const cols=13,rows=22,cw=390/cols,ch=760/rows;let grid=[],remain=30000,done=false,last=performance.now();
+function reset(){grid=Array.from({length:rows},()=>Array(cols).fill(1));remain=30000;done=false;}reset();
+function cleanAt(cx,cy){if(done)return;const r=c.getBoundingClientRect();const x=(cx-r.left)*(390/r.width),y=(cy-r.top)*(760/r.height);const gc=Math.floor(x/cw),gr=Math.floor(y/ch);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nr=gr+dy,nc=gc+dx;if(nr>=0&&nr<rows&&nc>=0&&nc<cols)grid[nr][nc]=0;}}
+c.addEventListener('pointerdown',e=>{if(done){reset();return;}cleanAt(e.clientX,e.clientY);});
+c.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')cleanAt(e.clientX,e.clientY);});
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if(!done){remain=Math.max(0,remain-dt*1000);}let dirty=0;const g=ctx.createLinearGradient(0,0,390,760);g.addColorStop(0,'#38bdf8');g.addColorStop(.5,'#f472b6');g.addColorStop(1,'#fde047');ctx.fillStyle=g;ctx.fillRect(0,0,390,760);
+ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='900 32px sans-serif';ctx.textAlign='center';ctx.fillText('✨ 闪亮极光板 ✨',195,380);
+for(let r=0;r<rows;r++)for(let l=0;l<cols;l++){if(grid[r][l]){dirty++;ctx.fillStyle=(r+l)%2?'#574637':'#6b5744';ctx.fillRect(l*cw,r*ch,cw+1,ch+1);}}
+const pct=Math.round((1-dirty/(cols*rows))*100);if(pct>=98||remain<=0)done=true;
+document.getElementById('timer').textContent=(remain/1000).toFixed(1)+'s';document.getElementById('pct').textContent='清洁 '+pct+'%';
+if(done){ctx.fillStyle='rgba(15,23,42,.75)';ctx.fillRect(30,280,330,180);ctx.fillStyle='#fff';ctx.font='900 24px sans-serif';ctx.fillText(pct>=98?'🧼 强迫症大满足！':'⏰ 时间到！',195,345);ctx.font='700 15px sans-serif';ctx.fillText('清洁度 '+pct+'% · 点击屏幕再来一局',195,395);}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+</script></body></html>
