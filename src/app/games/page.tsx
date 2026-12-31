@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { MagpieAiPanel } from "@/components/MagpieAiPanel";
 import { ArrowLeft, Gamepad2, Sparkles, Play, Copy, Check, X, ExternalLink, Flame, SlidersHorizontal, Heart, QrCode } from "lucide-react";
 
 interface GameItem {
@@ -442,6 +443,8 @@ export default function GamesHubPage() {
           );
         })}
       </div>
+
+      <MagpieAiPanel />
 
       {playingGame && playingGame.playUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">

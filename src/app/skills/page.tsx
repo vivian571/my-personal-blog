@@ -70,7 +70,7 @@ export default function SkillsPage() {
                 </Link>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-6">
-                        <div className="w-16 h-16 rounded-2xl bg-[var(--gold-accent)] text-black flex items-center justify-center shadow-2xl transition-all duration-500 hover:rotate-6">
+                        <div className="w-16 h-16 rounded-2xl bg-[var(--gold-accent)] text-[var(--gold-accent-fg)] flex items-center justify-center shadow-2xl transition-all duration-500 hover:rotate-6">
                             <Cpu size={32} />
                         </div>
                         <div>
@@ -80,6 +80,10 @@ export default function SkillsPage() {
                     </div>
                 </div>
             </header>
+
+            <div className="p-4 md:p-5 rounded-2xl glass-card border-l-4 border-l-[var(--gold-accent)] text-xs text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-black text-[var(--text-primary)]">声明：</span>本技能库内容仅供个人学习、工作流研究与技术分享交流；文档中涉及的第三方工具、品牌名称及原生接口权益均归原权利人所有，如涉及版权疑虑请联系移除。
+            </div>
 
             {categoriesOrder.map((category) => (
                 groupedSkills[category] && groupedSkills[category].length > 0 && (
@@ -107,7 +111,7 @@ export default function SkillsPage() {
                                         {skill.description}
                                     </p>
 
-                                    <div className="mt-auto px-5 py-2.5 border border-[var(--gold-accent)]/20 text-[var(--gold-accent)] text-xs text-center font-black uppercase tracking-tighter rounded-md group-hover:bg-[var(--gold-accent)] group-hover:text-black transition-all duration-300">
+                                    <div className="mt-auto px-5 py-2.5 border border-[var(--gold-accent)]/20 text-[var(--gold-accent)] text-xs text-center font-black uppercase tracking-tighter rounded-md group-hover:bg-[var(--gold-accent)] group-hover:text-[var(--gold-accent-fg)] transition-all duration-300">
                                         Execute Protocol
                                     </div>
                                 </Link>
