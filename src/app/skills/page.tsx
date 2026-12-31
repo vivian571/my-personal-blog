@@ -85,6 +85,10 @@ export default function SkillsPage() {
                 <span className="font-black text-[var(--text-primary)]">声明：</span>本技能库内容仅供个人学习、工作流研究与技术分享交流；文档中涉及的第三方工具、品牌名称及原生接口权益均归原权利人所有，如涉及版权疑虑请联系移除。
             </div>
 
+            <div className="p-4 md:p-5 rounded-2xl glass-card border-l-4 border-l-[var(--gold-accent)] text-xs text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-black text-[var(--text-primary)]">声明：</span>本技能库内容仅供个人学习、工作流研究与技术分享交流；文档中涉及的第三方工具、品牌名称及原生接口权益均归原权利人所有，如涉及版权疑虑请联系移除。
+            </div>
+
             {categoriesOrder.map((category) => (
                 groupedSkills[category] && groupedSkills[category].length > 0 && (
                     <section key={category} className="space-y-8">
