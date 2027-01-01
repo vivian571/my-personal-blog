@@ -242,6 +242,48 @@ const GAMES: GameItem[] = [
     statusText: "网页已可玩 · 象限新品"
   },
   {
+    id: "color-mix",
+    title: "颜色强迫症：一滴就够",
+    badgeTitle: "颜色强迫症 · 94%还原",
+    category: "手作解压",
+    categoryTag: "审美调色 · 极简美学",
+    author: "以安序工坊",
+    authorTag: "Top1 推荐",
+    gradient: "linear-gradient(135deg, #a1c4fd 0%, #fbc2eb 100%)",
+    playUrl: "/games/color-mix/index.html",
+    douyinToken: "#抖音小站 颜色强迫症：你能用最少滴数调出莫兰迪与极光色吗？",
+    summary: "点选红黄蓝黑白颜料滴入调色盘，30 秒内调出 94% 以上相似度！",
+    statusText: "网页已可玩 · Top1原型"
+  },
+  {
+    id: "pour-cup",
+    title: "水杯倒满不溢出",
+    badgeTitle: "水杯倒满 · 极限刹停",
+    category: "手速反应",
+    categoryTag: "物理手感 · 强迫症",
+    author: "以安序工坊",
+    authorTag: "Top2 推荐",
+    gradient: "linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%)",
+    playUrl: "/games/pour-cup/index.html",
+    douyinToken: "#抖音小站 水杯倒满不溢出：按住放水、松手卡住金色满杯线！",
+    summary: "长按放水松手有水流惯性，挑战在异形杯里稳稳停在金色满杯区。",
+    statusText: "网页已可玩 · Top2原型"
+  },
+  {
+    id: "ai-spot-bug",
+    title: "一秒找茬：AI 穿帮了",
+    badgeTitle: "AI 穿帮找茬 · 火眼金睛",
+    category: "知识益智",
+    categoryTag: "热梗找茬 · 30秒挑战",
+    author: "以安序工坊",
+    authorTag: "Top3 推荐",
+    gradient: "linear-gradient(135deg, #f43f5e 0%, #6366f1 100%)",
+    playUrl: "/games/ai-spot-bug/index.html",
+    douyinToken: "#抖音小站 一秒找茬AI穿帮了：30秒抓出六根手指与逆光影子！",
+    summary: "30 秒内从 AI 生图场景里火眼金睛抓出 3 处违背常识的荒诞穿帮。",
+    statusText: "网页已可玩 · Top3原型"
+  },
+  {
     id: "vibe-fortune",
     title: "30 秒赛博运势盲盒",
     badgeTitle: "赛博运势 · Vibe Coding",
